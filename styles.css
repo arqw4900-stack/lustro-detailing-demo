@@ -345,3 +345,103 @@ p { margin: 0 0 1em; }
   *, *::before, *::after { transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* =========================================================
+   ULEPSZENIA v2: kalkulator, O nas, mapa po kliknięciu, polityka prywatności
+   ========================================================= */
+
+/* Kalkulator wyceny */
+.calc { display: grid; gap: 28px; padding: 32px; }
+.calc__group { min-width: 0; margin: 0; padding: 0; border: 0; }
+.calc__group legend { margin-bottom: 14px; padding: 0; font-weight: 800; font-size: 1.05rem; }
+.calc__sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.calc__services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+/* Opcja do wyboru (kafelek). Prawdziwy input jest ukryty, ale działa z klawiatury. */
+.opt { position: relative; display: block; cursor: pointer; }
+.opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.opt__box {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 100%;
+  padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg);
+  transition: border-color .2s, background .2s;
+}
+.opt__box--col { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+.opt__box small { color: var(--muted); font-size: .8rem; }
+.opt__box em { font-style: normal; color: var(--muted); font-size: .88rem; white-space: nowrap; }
+.opt__name { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.opt__name::before {
+  content: ""; flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--muted);
+  transition: background .2s, border-color .2s;
+}
+.opt:hover .opt__box { border-color: #3a4350; }
+.opt input:checked + .opt__box { border-color: var(--accent); background: rgba(62, 198, 255, .08); }
+.opt input:checked + .opt__box .opt__name::before {
+  border-color: var(--accent);
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.3L12 5.5' fill='none' stroke='%2303131b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.opt input:focus-visible + .opt__box { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.calc__result {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 24px;
+  border-radius: var(--radius-sm); border: 1px solid rgba(62, 198, 255, .35);
+  background: linear-gradient(135deg, rgba(62, 198, 255, .12), rgba(62, 198, 255, .02));
+}
+.calc__label { margin: 0; color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.calc__total { margin: 2px 0 4px; font-size: 1.2rem; font-weight: 700; }
+.calc__total span { font-size: 2.6rem; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.calc__total small { color: var(--muted); font-weight: 600; font-size: 1rem; }
+.calc__hint { max-width: 46ch; margin: 0; color: var(--muted); font-size: .88rem; }
+.btn.is-disabled { opacity: .5; pointer-events: none; }
+
+/* O nas */
+.about { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.about__media { position: relative; }
+.about__media img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); }
+.about__badge {
+  position: absolute; right: 16px; bottom: 16px; margin: 0; padding: 14px 18px; border-radius: var(--radius-sm);
+  background: var(--accent); color: var(--accent-ink); font-size: 1.3rem; font-weight: 800; line-height: 1.15;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, .6);
+}
+.about__badge small { display: block; font-size: .78rem; font-weight: 600; }
+.about__text > p { color: #c9d0d9; }
+.about__list { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 14px; }
+.about__list li { padding-left: 16px; border-left: 2px solid var(--accent); color: var(--muted); }
+.about__list strong { color: var(--text); }
+.about__text .about__sign { margin: 0; color: var(--text); font-weight: 700; }
+
+/* Mapa po kliknięciu */
+.map__placeholder {
+  height: 100%; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center;
+  background: radial-gradient(circle at 50% 35%, rgba(62, 198, 255, .1), transparent 60%), var(--surface);
+}
+.map__placeholder svg { width: 36px; height: 36px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linejoin: round; }
+.map__placeholder p { max-width: 34ch; margin: 0; color: var(--muted); font-size: .88rem; }
+.map__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.check a { color: var(--accent); }
+
+/* Strona polityki prywatności */
+.legal { padding: 56px 0 96px; }
+.legal h1 { font-size: clamp(2rem, 5vw, 3rem); }
+.legal h2 { margin-top: 2em; font-size: 1.2rem; }
+.legal p, .legal li { color: #c9d0d9; }
+.legal__note { padding: 12px 16px; border: 1px solid #4a3a17; border-radius: var(--radius-sm); background: #2a2110; color: #ffd58a !important; font-size: .9rem; }
+.back-link { color: var(--accent); font-weight: 700; text-decoration: none; }
+
+@media (max-width: 900px) {
+  .calc__sizes, .calc__services { grid-template-columns: 1fr 1fr; }
+  .about { grid-template-columns: 1fr; gap: 32px; }
+  .about__media { max-width: 520px; }
+}
+
+@media (max-width: 640px) {
+  /* Telefon: mniejsze zdjęcie w tle i ciemniejsza nakładka, bo tekst zajmuje całą szerokość */
+  .hero__bg {
+    background:
+      linear-gradient(180deg, rgba(10, 12, 15, .72) 0%, rgba(10, 12, 15, .86) 65%, var(--bg) 100%),
+      url('https://images.unsplash.com/photo-1761312834150-4beefff097a7?auto=format&fit=crop&q=70&w=900') center / cover no-repeat;
+  }
+  .calc { padding: 22px 18px; }
+  .calc__services { grid-template-columns: 1fr; }
+  .calc__result .btn { width: 100%; }
+  .about__media img { aspect-ratio: 4 / 3; }
+}

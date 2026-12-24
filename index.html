@@ -13,6 +13,9 @@
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0a0c0f">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3S6 14 6 20a10 10 0 0 0 20 0C26 14 16 3 16 3z' fill='%233ec6ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1761312834150-4beefff097a7?auto=format&fit=crop&q=70&w=1920" media="(min-width: 641px)" fetchpriority="high">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1761312834150-4beefff097a7?auto=format&fit=crop&q=70&w=900" media="(max-width: 640px)" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -55,9 +58,9 @@
       <nav class="nav" id="nav" aria-label="Główna nawigacja">
         <a href="#uslugi">Usługi</a>
         <a href="#cennik">Cennik</a>
+        <a href="#wycena">Wycena</a>
         <a href="#galeria">Realizacje</a>
         <a href="#opinie">Opinie</a>
-        <a href="#faq">FAQ</a>
         <a href="#kontakt">Kontakt</a>
       </nav>
       <a href="tel:+48480000000" class="header__phone">+48 48 000 00 00</a>
@@ -79,7 +82,7 @@
         <p class="hero__lead">Mycie ręczne, pranie tapicerki, korekta lakieru i powłoki ceramiczne. Precyzyjnie, bez pośpiechu i z gwarancją efektu.</p>
         <div class="hero__actions">
           <a href="#kontakt" class="btn btn--primary">Umów termin</a>
-          <a href="#cennik" class="btn btn--ghost">Zobacz cennik</a>
+          <a href="#wycena" class="btn btn--ghost">Sprawdź cenę online</a>
         </div>
         <ul class="hero__trust">
           <li><strong>8 lat</strong><span>doświadczenia</span></li>
@@ -194,8 +197,49 @@
       </div>
     </section>
 
+    <!-- ===== WYCENA ONLINE: kalkulator ===== -->
+    <section class="section" id="wycena">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Wycena online</p>
+          <h2>Sprawdź cenę w 20 sekund</h2>
+          <p>Wybierz rozmiar auta i usługi. Przy trzech usługach i więcej naliczamy 10% rabatu.</p>
+        </div>
+        <div class="card calc reveal" id="calc">
+          <fieldset class="calc__group">
+            <legend>1. Rozmiar samochodu</legend>
+            <div class="calc__sizes">
+              <label class="opt"><input type="radio" name="size" value="0.9"><span class="opt__box opt__box--col"><strong>Miejskie</strong><small>np. Yaris, Fabia</small></span></label>
+              <label class="opt"><input type="radio" name="size" value="1" checked><span class="opt__box opt__box--col"><strong>Kompakt / sedan</strong><small>np. Octavia, Golf</small></span></label>
+              <label class="opt"><input type="radio" name="size" value="1.2"><span class="opt__box opt__box--col"><strong>SUV / kombi</strong><small>np. RAV4, Passat</small></span></label>
+              <label class="opt"><input type="radio" name="size" value="1.35"><span class="opt__box opt__box--col"><strong>Van / duży SUV</strong><small>np. X5, Vito</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="calc__group">
+            <legend>2. Usługi</legend>
+            <div class="calc__services">
+              <label class="opt"><input type="checkbox" name="svc" value="89" data-name="Mycie ręczne" checked><span class="opt__box"><span class="opt__name">Mycie ręczne</span><em>od 89 zł</em></span></label>
+              <label class="opt"><input type="checkbox" name="svc" value="299" data-name="Pranie tapicerki"><span class="opt__box"><span class="opt__name">Pranie tapicerki</span><em>od 299 zł</em></span></label>
+              <label class="opt"><input type="checkbox" name="svc" value="279" data-name="Czyszczenie skóry"><span class="opt__box"><span class="opt__name">Czyszczenie skóry</span><em>od 279 zł</em></span></label>
+              <label class="opt"><input type="checkbox" name="svc" value="790" data-name="Korekta lakieru"><span class="opt__box"><span class="opt__name">Korekta lakieru</span><em>od 790 zł</em></span></label>
+              <label class="opt"><input type="checkbox" name="svc" value="1290" data-name="Powłoka ceramiczna"><span class="opt__box"><span class="opt__name">Powłoka ceramiczna</span><em>od 1 290 zł</em></span></label>
+              <label class="opt"><input type="checkbox" name="svc" value="149" data-name="Renowacja reflektorów"><span class="opt__box"><span class="opt__name">Renowacja reflektorów</span><em>od 149 zł</em></span></label>
+            </div>
+          </fieldset>
+          <div class="calc__result" aria-live="polite">
+            <div>
+              <p class="calc__label">Szacunkowa cena</p>
+              <p class="calc__total"><small>od</small> <span id="calc-total">89</span> zł</p>
+              <p class="calc__hint" id="calc-hint">Ostateczną cenę potwierdzimy po bezpłatnych oględzinach.</p>
+            </div>
+            <a href="#kontakt" class="btn btn--primary" id="calc-book">Rezerwuję z tą wyceną</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== JAK TO DZIAŁA ===== -->
-    <section class="section" id="jak">
+    <section class="section section--alt" id="jak">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow">Jak to działa</p>
@@ -221,6 +265,27 @@
       </div>
     </section>
 
+    <!-- ===== O NAS: zaufanie do człowieka, nie do logo ===== -->
+    <section class="section" id="o-nas">
+      <div class="container about">
+        <div class="about__media reveal">
+          <img src="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&q=75&w=800&h=1000" srcset="https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&q=75&w=500&h=625 500w, https://images.unsplash.com/photo-1632823469850-2f77dd9c7f93?auto=format&fit=crop&q=75&w=800&h=1000 800w" sizes="(max-width: 900px) 100vw, 520px" width="800" height="1000" alt="Właściciel studia podczas woskowania maski samochodu" loading="lazy">
+          <p class="about__badge">500+ aut<small>z Radomia i okolic</small></p>
+        </div>
+        <div class="about__text">
+          <p class="eyebrow">O nas</p>
+          <h2>Detailing to nasza pasja, nie taśma produkcyjna</h2>
+          <p>Nazywam się Tomasz i od 8 lat dbam o samochody klientów z Radomia i okolic. Przyjmuję tylko kilka aut dziennie — dzięki temu każde dostaje pełną uwagę.</p>
+          <ul class="about__list">
+            <li><strong>Ogrzewany garaż.</strong> Pracujemy także zimą, a powłoki utwardzają się prawidłowo.</li>
+            <li><strong>Certyfikowane powłoki.</strong> Stosujemy produkty z oficjalną gwarancją producenta.</li>
+            <li><strong>Ubezpieczenie OC.</strong> Twoje auto jest u nas bezpieczne.</li>
+          </ul>
+          <p class="about__sign">— Tomasz, właściciel LUSTRO Detailing</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== REALIZACJE: suwak przed/po + galeria ===== -->
     <section class="section section--alt" id="galeria">
       <div class="container">
@@ -231,8 +296,8 @@
         </div>
 
         <div class="ba reveal">
-          <img class="ba__img" src="https://images.unsplash.com/photo-1744502786515-1a7166ff3f16?auto=format&fit=crop&w=1600&q=75" alt="Lakier po korekcie — głęboki połysk" loading="lazy">
-          <img class="ba__img ba__before" src="https://images.unsplash.com/photo-1744502786515-1a7166ff3f16?auto=format&fit=crop&w=1600&q=75" alt="" aria-hidden="true" loading="lazy">
+          <img class="ba__img" src="https://images.unsplash.com/photo-1744502786515-1a7166ff3f16?auto=format&fit=crop&q=75&w=1600" srcset="https://images.unsplash.com/photo-1744502786515-1a7166ff3f16?auto=format&fit=crop&q=75&w=800 800w, https://images.unsplash.com/photo-1744502786515-1a7166ff3f16?auto=format&fit=crop&q=75&w=1600 1600w" sizes="(max-width: 1160px) 100vw, 1160px" width="1600" height="800" alt="Lakier po korekcie — głęboki połysk" loading="lazy">
+          <img class="ba__img ba__before" src="https://images.unsplash.com/photo-1744502786515-1a7166ff3f16?auto=format&fit=crop&q=75&w=1600" srcset="https://images.unsplash.com/photo-1744502786515-1a7166ff3f16?auto=format&fit=crop&q=75&w=800 800w, https://images.unsplash.com/photo-1744502786515-1a7166ff3f16?auto=format&fit=crop&q=75&w=1600 1600w" sizes="(max-width: 1160px) 100vw, 1160px" width="1600" height="800" alt="" aria-hidden="true" loading="lazy">
           <span class="ba__label ba__label--before">Przed</span>
           <span class="ba__label ba__label--after">Po</span>
           <div class="ba__handle" aria-hidden="true"></div>
@@ -242,27 +307,27 @@
 
         <div class="gallery">
           <button class="gallery__item" type="button" data-full="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=1600&q=80">
-            <img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=800&q=70" alt="Polerowanie maski samochodu maszyną orbitalną" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=800&q=70" srcset="https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=400&q=70 400w, https://images.unsplash.com/photo-1780558852670-3f49298ecc1f?auto=format&fit=crop&w=800&q=70 800w" sizes="(max-width: 640px) 50vw, (max-width: 1160px) 33vw, 380px" width="800" height="600" alt="Polerowanie maski samochodu maszyną orbitalną" loading="lazy">
             <span>Korekta lakieru</span>
           </button>
           <button class="gallery__item" type="button" data-full="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?auto=format&fit=crop&w=1600&q=80">
-            <img src="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?auto=format&fit=crop&w=800&q=70" alt="Samochód pokryty aktywną pianą podczas mycia" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?auto=format&fit=crop&w=800&q=70" srcset="https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?auto=format&fit=crop&w=400&q=70 400w, https://images.unsplash.com/photo-1633014041037-f5446fb4ce99?auto=format&fit=crop&w=800&q=70 800w" sizes="(max-width: 640px) 50vw, (max-width: 1160px) 33vw, 380px" width="800" height="600" alt="Samochód pokryty aktywną pianą podczas mycia" loading="lazy">
             <span>Mycie ręczne</span>
           </button>
           <button class="gallery__item" type="button" data-full="https://images.unsplash.com/photo-1605437241278-c1806d14a4d9?auto=format&fit=crop&w=1600&q=80">
-            <img src="https://images.unsplash.com/photo-1605437241278-c1806d14a4d9?auto=format&fit=crop&w=800&q=70" alt="Czyste wnętrze samochodu po detailingu" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1605437241278-c1806d14a4d9?auto=format&fit=crop&w=800&q=70" srcset="https://images.unsplash.com/photo-1605437241278-c1806d14a4d9?auto=format&fit=crop&w=400&q=70 400w, https://images.unsplash.com/photo-1605437241278-c1806d14a4d9?auto=format&fit=crop&w=800&q=70 800w" sizes="(max-width: 640px) 50vw, (max-width: 1160px) 33vw, 380px" width="800" height="600" alt="Czyste wnętrze samochodu po detailingu" loading="lazy">
             <span>Wnętrze</span>
           </button>
           <button class="gallery__item" type="button" data-full="https://images.unsplash.com/photo-1550565076-b2371ea1a324?auto=format&fit=crop&w=1600&q=80">
-            <img src="https://images.unsplash.com/photo-1550565076-b2371ea1a324?auto=format&fit=crop&w=800&q=70" alt="Krople wody na czarnym lakierze — efekt hydrofobowy" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1550565076-b2371ea1a324?auto=format&fit=crop&w=800&q=70" srcset="https://images.unsplash.com/photo-1550565076-b2371ea1a324?auto=format&fit=crop&w=400&q=70 400w, https://images.unsplash.com/photo-1550565076-b2371ea1a324?auto=format&fit=crop&w=800&q=70 800w" sizes="(max-width: 640px) 50vw, (max-width: 1160px) 33vw, 380px" width="800" height="600" alt="Krople wody na czarnym lakierze — efekt hydrofobowy" loading="lazy">
             <span>Powłoka ceramiczna</span>
           </button>
           <button class="gallery__item" type="button" data-full="https://images.unsplash.com/photo-1708805282683-50a060eba80f?auto=format&fit=crop&w=1600&q=80">
-            <img src="https://images.unsplash.com/photo-1708805282683-50a060eba80f?auto=format&fit=crop&w=800&q=70" alt="Czyszczenie opony szczotką" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1708805282683-50a060eba80f?auto=format&fit=crop&w=800&q=70" srcset="https://images.unsplash.com/photo-1708805282683-50a060eba80f?auto=format&fit=crop&w=400&q=70 400w, https://images.unsplash.com/photo-1708805282683-50a060eba80f?auto=format&fit=crop&w=800&q=70 800w" sizes="(max-width: 640px) 50vw, (max-width: 1160px) 33vw, 380px" width="800" height="600" alt="Czyszczenie opony szczotką" loading="lazy">
             <span>Felgi i opony</span>
           </button>
           <button class="gallery__item" type="button" data-full="https://images.unsplash.com/photo-1771491237209-b89bc7290588?auto=format&fit=crop&w=1600&q=80">
-            <img src="https://images.unsplash.com/photo-1771491237209-b89bc7290588?auto=format&fit=crop&w=800&q=70" alt="Czyszczenie deski rozdzielczej pędzelkiem" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1771491237209-b89bc7290588?auto=format&fit=crop&w=800&q=70" srcset="https://images.unsplash.com/photo-1771491237209-b89bc7290588?auto=format&fit=crop&w=400&q=70 400w, https://images.unsplash.com/photo-1771491237209-b89bc7290588?auto=format&fit=crop&w=800&q=70 800w" sizes="(max-width: 640px) 50vw, (max-width: 1160px) 33vw, 380px" width="800" height="600" alt="Czyszczenie deski rozdzielczej pędzelkiem" loading="lazy">
             <span>Detailing wnętrza</span>
           </button>
         </div>
@@ -342,8 +407,16 @@
             <li><span>Godziny</span>Pn–Pt 8:00–18:00 · Sob 9:00–14:00</li>
             <li><span>E-mail</span><a href="mailto:kontakt@example.com">kontakt@example.com</a></li>
           </ul>
-          <div class="map">
-            <iframe title="Mapa dojazdu — Radom" src="https://www.google.com/maps?q=Radom&amp;z=12&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <!-- Mapa ładuje się dopiero po kliknięciu: szybsza strona i brak cookie Google przed zgodą (RODO) -->
+          <div class="map" id="map" data-src="https://www.google.com/maps?q=Radom&amp;z=12&amp;output=embed">
+            <div class="map__placeholder">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              <p>Mapa Google ładuje się dopiero po kliknięciu — bez plików cookie przed Twoją zgodą.</p>
+              <div class="map__actions">
+                <button type="button" class="btn btn--ghost btn--sm" id="map-load">Pokaż mapę</button>
+                <a class="btn btn--ghost btn--sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Radom" target="_blank" rel="noopener">Wyznacz trasę</a>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -382,7 +455,7 @@
           </label>
           <label class="check">
             <input type="checkbox" name="consent" required>
-            <span>Wyrażam zgodę na kontakt w sprawie mojego zapytania. Dane przetwarzamy zgodnie z RODO wyłącznie w celu odpowiedzi.</span>
+            <span>Wyrażam zgodę na kontakt w sprawie mojego zapytania. Dane przetwarzamy zgodnie z RODO wyłącznie w celu odpowiedzi. <a href="polityka-prywatnosci.html" target="_blank">Polityka prywatności</a></span>
           </label>
           <!-- Pułapka na boty: ludzie tego pola nie widzą -->
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -404,6 +477,7 @@
         <a href="#cennik">Cennik</a>
         <a href="#galeria">Realizacje</a>
         <a href="#kontakt">Kontakt</a>
+        <a href="polityka-prywatnosci.html">Polityka prywatności</a>
       </nav>
       <!-- ZMIEŃ: Twoje imię i e-mail — każda strona demo to Twoja reklama -->
       <p class="footer__copy">© <span id="year">2026</span> LUSTRO Detailing (firma fikcyjna). Projekt strony: <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yaroslav1istomin@gmail.com&amp;su=Strona%20internetowa%20dla%20mojej%20firmy" target="_blank" rel="noopener">Yaroslav</a></p>

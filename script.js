@@ -185,3 +185,58 @@ form.addEventListener("submit", async (e) => {
 
 // 8) Aktualny rok w stopce
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// 9) KALKULATOR WYCENY: suma usług × rozmiar auta, rabat 10% od 3 usług
+const calc = document.getElementById("calc");
+if (calc) {
+  const totalEl = document.getElementById("calc-total");
+  const hintEl = document.getElementById("calc-hint");
+  const bookBtn = document.getElementById("calc-book");
+  // Ceny "na 9" (np. 359 zł) wyglądają naturalnie, jak w prawdziwym cenniku
+  const price9 = (x) => Math.max(9, Math.round(x / 10) * 10 - 1);
+  let summary = "";
+
+  function updateCalc() {
+    const sizeInput = calc.querySelector('input[name="size"]:checked');
+    const size = Number(sizeInput.value);
+    const sizeName = sizeInput.parentElement.querySelector("strong").textContent;
+    const chosen = [...calc.querySelectorAll('input[name="svc"]:checked')];
+
+    let total = chosen.reduce((sum, el) => sum + (size === 1 ? Number(el.value) : price9(Number(el.value) * size)), 0);
+    const discount = chosen.length >= 3;
+    if (discount) total = price9(total * 0.9);
+
+    totalEl.textContent = total.toLocaleString("pl-PL");
+    if (chosen.length === 0) hintEl.textContent = "Wybierz co najmniej jedną usługę.";
+    else if (discount) hintEl.textContent = "Zawiera 10% rabatu za 3+ usługi. Ostateczną cenę potwierdzimy po bezpłatnych oględzinach.";
+    else hintEl.textContent = "Ostateczną cenę potwierdzimy po bezpłatnych oględzinach.";
+
+    bookBtn.classList.toggle("is-disabled", chosen.length === 0);
+    summary = chosen.length
+      ? `Wycena online: ${chosen.map((el) => el.dataset.name).join(", ")} (${sizeName}) — od ${total.toLocaleString("pl-PL")} zł.`
+      : "";
+  }
+
+  calc.addEventListener("change", updateCalc);
+  updateCalc();
+
+  // "Rezerwuję z tą wyceną" przenosi wycenę do formularza
+  bookBtn.addEventListener("click", (e) => {
+    if (!summary) { e.preventDefault(); return; }
+    field("message").value = summary;
+    field("service").value = "Inne / nie wiem";
+  });
+}
+
+// 10) MAPA: ładuje się dopiero po kliknięciu (szybsza strona, brak cookie Google przed zgodą)
+const mapBox = document.getElementById("map");
+const mapBtn = document.getElementById("map-load");
+if (mapBox && mapBtn) {
+  mapBtn.addEventListener("click", () => {
+    const iframe = document.createElement("iframe");
+    iframe.title = "Mapa dojazdu — Radom";
+    iframe.src = mapBox.dataset.src;
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    mapBox.replaceChildren(iframe);
+  });
+}
